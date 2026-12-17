@@ -14,6 +14,9 @@ from interpreter import (
     write_dump,
 )
 
+ADDRESS = 193
+VALUE = 87
+
 
 def run_program(program):
     machine = Machine(assemble(translate(program)))
@@ -38,10 +41,14 @@ def test_const():
 
 
 def test_write_and_read():
-    machine = run_program([{"const": 87}, {"write": 193}, {"read": 193}])
+    machine = run_program([
+        {"const": VALUE},
+        {"write": ADDRESS},
+        {"read": ADDRESS},
+    ])
 
-    assert machine.memory[193] == 87
-    assert machine.stack == [87]
+    assert machine.memory[ADDRESS] == VALUE
+    assert machine.stack == [VALUE]
 
 
 def test_copy_array():
