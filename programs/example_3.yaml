@@ -1,0 +1,51 @@
+# Пример 3: произвольные числа в конце памяти
+# Вектор находится в ячейках 2039-2047
+
+# Исходный вектор
+- const: 87
+- write: 2039
+- const: 215
+- write: 2040
+- const: 193
+- write: 2041
+- const: 22
+- write: 2042
+- const: 1000
+- write: 2043
+- const: 1999
+- write: 2044
+- const: 777
+- write: 2045
+- const: 2026
+- write: 2046
+- const: 17
+- write: 2047
+
+# Поэлементное вычисление с записью в исходный вектор
+- read: 2039
+- bitreverse
+- write: 2039
+- read: 2040
+- bitreverse
+- write: 2040
+- read: 2041
+- bitreverse
+- write: 2041
+- read: 2042
+- bitreverse
+- write: 2042
+- read: 2043
+- bitreverse
+- write: 2043
+- read: 2044
+- bitreverse
+- write: 2044
+- read: 2045
+- bitreverse
+- write: 2045
+- read: 2046
+- bitreverse
+- write: 2046
+- read: 2047
+- bitreverse
+- write: 2047

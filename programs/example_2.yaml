@@ -1,0 +1,51 @@
+# Пример 2: граничные значения и повторяющиеся биты
+# Вектор находится в ячейках 500-508
+
+# Исходный вектор
+- const: 0
+- write: 500
+- const: 2047
+- write: 501
+- const: 1024
+- write: 502
+- const: 1023
+- write: 503
+- const: 85
+- write: 504
+- const: 170
+- write: 505
+- const: 255
+- write: 506
+- const: 15
+- write: 507
+- const: 1
+- write: 508
+
+# Поэлементное вычисление с записью в исходный вектор
+- read: 500
+- bitreverse
+- write: 500
+- read: 501
+- bitreverse
+- write: 501
+- read: 502
+- bitreverse
+- write: 502
+- read: 503
+- bitreverse
+- write: 503
+- read: 504
+- bitreverse
+- write: 504
+- read: 505
+- bitreverse
+- write: 505
+- read: 506
+- bitreverse
+- write: 506
+- read: 507
+- bitreverse
+- write: 507
+- read: 508
+- bitreverse
+- write: 508

@@ -1,0 +1,51 @@
+# Пример 1: степени двойки
+# Вектор находится в ячейках 0-8
+
+# Исходный вектор
+- const: 1
+- write: 0
+- const: 2
+- write: 1
+- const: 4
+- write: 2
+- const: 8
+- write: 3
+- const: 16
+- write: 4
+- const: 32
+- write: 5
+- const: 64
+- write: 6
+- const: 128
+- write: 7
+- const: 256
+- write: 8
+
+# Поэлементное вычисление с записью в исходный вектор
+- read: 0
+- bitreverse
+- write: 0
+- read: 1
+- bitreverse
+- write: 1
+- read: 2
+- bitreverse
+- write: 2
+- read: 3
+- bitreverse
+- write: 3
+- read: 4
+- bitreverse
+- write: 4
+- read: 5
+- bitreverse
+- write: 5
+- read: 6
+- bitreverse
+- write: 6
+- read: 7
+- bitreverse
+- write: 7
+- read: 8
+- bitreverse
+- write: 8

@@ -1,0 +1,51 @@
+# Тестовая задача: bitreverse над вектором длины 9
+# Вектор находится в ячейках 100-108
+
+# Исходный вектор
+- const: 1
+- write: 100
+- const: 2
+- write: 101
+- const: 3
+- write: 102
+- const: 4
+- write: 103
+- const: 5
+- write: 104
+- const: 6
+- write: 105
+- const: 7
+- write: 106
+- const: 8
+- write: 107
+- const: 9
+- write: 108
+
+# Поэлементное вычисление с записью в исходный вектор
+- read: 100
+- bitreverse
+- write: 100
+- read: 101
+- bitreverse
+- write: 101
+- read: 102
+- bitreverse
+- write: 102
+- read: 103
+- bitreverse
+- write: 103
+- read: 104
+- bitreverse
+- write: 104
+- read: 105
+- bitreverse
+- write: 105
+- read: 106
+- bitreverse
+- write: 106
+- read: 107
+- bitreverse
+- write: 107
+- read: 108
+- bitreverse
+- write: 108
