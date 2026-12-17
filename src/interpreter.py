@@ -5,9 +5,24 @@ import json
 import sys
 from pathlib import Path
 
-from commands import COMMAND_SIZE, CONST, MAX_OPERAND, READ, WRITE, decode
+from commands import (
+    BITREVERSE,
+    COMMAND_SIZE,
+    CONST,
+    MAX_OPERAND,
+    READ,
+    WRITE,
+    decode,
+)
 
 MEMORY_SIZE = MAX_OPERAND + 1
+WORD_BITS = 16
+
+
+def bitreverse(value):
+    """Записать биты числа в обратном порядке."""
+    bits = f"{value:0{WORD_BITS}b}"
+    return int(bits[::-1], 2)
 
 
 class Machine:
@@ -39,8 +54,8 @@ class Machine:
             self.stack.append(self.memory[fields["B"]])
         elif opcode == WRITE:
             self.memory[fields["B"]] = self.pop()
-        else:
-            raise ValueError(f"команда {opcode} пока не поддерживается")
+        elif opcode == BITREVERSE:
+            self.stack.append(bitreverse(self.pop()))
 
     def run(self):
         """Выполнить все команды программы."""

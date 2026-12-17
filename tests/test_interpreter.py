@@ -6,7 +6,13 @@ import pytest
 
 from assembler import assemble, read_source, translate
 from commands import decode, encode
-from interpreter import Machine, make_dump, parse_range, write_dump
+from interpreter import (
+    Machine,
+    bitreverse,
+    make_dump,
+    parse_range,
+    write_dump,
+)
 
 
 def run_program(program):
@@ -45,9 +51,29 @@ def test_copy_array():
     assert machine.memory[110:115] == [5, 12, 87, 400, 2047]
 
 
-def test_empty_stack():
+@pytest.mark.parametrize("value, expected", [
+    (0, 0),
+    (1, 0b1000000000000000),
+    (87, 0b1110101000000000),
+    (2047, 0b1111111111100000),
+    (65535, 65535),
+])
+def test_bitreverse(value, expected):
+    assert bitreverse(value) == expected
+    assert bitreverse(expected) == value
+
+
+def test_bitreverse_program():
+    machine = run_program(read_source("programs/bitreverse.yaml"))
+
+    assert machine.memory[10:14] == [32768, 59904, 65504, 87]
+    assert machine.stack == []
+
+
+@pytest.mark.parametrize("command", [{"write": 10}, "bitreverse"])
+def test_empty_stack(command):
     with pytest.raises(ValueError, match="стек пуст"):
-        run_program([{"write": 10}])
+        run_program([command])
 
 
 def test_unknown_opcode():

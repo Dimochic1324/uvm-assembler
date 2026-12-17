@@ -1,0 +1,22 @@
+# Проверка команды bitreverse, результаты в ячейках 10-13
+
+# bitreverse(1) = 32768
+- const: 1
+- bitreverse
+- write: 10
+
+# bitreverse(87) = 59904
+- const: 87
+- bitreverse
+- write: 11
+
+# bitreverse(2047) = 65504
+- const: 2047
+- bitreverse
+- write: 12
+
+# Двойной переворот возвращает исходное число 87
+- const: 87
+- bitreverse
+- bitreverse
+- write: 13
