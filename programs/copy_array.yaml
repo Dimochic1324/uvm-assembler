@@ -1,0 +1,25 @@
+# Копирование массива из 5 чисел с адреса 100 на адрес 110
+
+# Исходный массив
+- const: 5
+- write: 100
+- const: 12
+- write: 101
+- const: 87
+- write: 102
+- const: 400
+- write: 103
+- const: 2047
+- write: 104
+
+# Копирование
+- read: 100
+- write: 110
+- read: 101
+- write: 111
+- read: 102
+- write: 112
+- read: 103
+- write: 113
+- read: 104
+- write: 114
